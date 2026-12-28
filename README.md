@@ -1,10 +1,25 @@
-# RCBSID Paper Reproducibility Package v5
+# Stream assembly in streaming intrusion-detection benchmarks
 
-GitHub-ready package for the revised paper:
+**Current study** · [arXiv:2605.24696v3](https://arxiv.org/abs/2605.24696v3) · [Archived software 2.2.0](https://doi.org/10.5281/zenodo.22673735) · [Rebuild branch](https://github.com/MichelYsf/rcbsid-paper/tree/rebuild/honest-v1)
+
+The corrected preprint is *Stream Assembly Is an Uncontrolled Treatment in Streaming Intrusion-Detection Benchmarks* by Michel A. Youssef. Section 10 explains which results from the earlier CALIBURN versions were reinterpreted, replaced or withdrawn. The [companion preprint](https://arxiv.org/abs/2510.09619v2) also includes a correction.
+
+## Which files to use
+
+- For the September 2026 study, use the [archived supplement](https://zenodo.org/records/22673735) and the [source tree referenced by the archive](https://github.com/MichelYsf/rcbsid-paper/tree/2bfb89674001f2718b2099de072c4a52ae7c9b89). The [development branch](https://github.com/MichelYsf/rcbsid-paper/tree/rebuild/honest-v1) can change.
+- The default `main` branch retains the earlier SLO-aware implementation for historical inspection. Its scripts and results predate the rebuild. The historical instructions below apply only to this branch.
+
+## Citation
+
+Cite the [preprint](https://doi.org/10.48550/arXiv.2605.24696) and [software version 2.2.0](https://doi.org/10.5281/zenodo.22673735) separately. The [release citation file](https://github.com/MichelYsf/rcbsid-paper/blob/rebuild/honest-v1/CITATION.cff) describes the corrected software. For work on the historical branch, record the specific commit you used.
+
+---
+
+## Historical RCBSID package on main
 
 **SLO-Aware Streaming Intrusion Detection: Risk-Calibrated Bayesian Changepoint Alerting with Burn-Rate Budgets**
 
-## Core fixes implemented
+### Scope of the earlier implementation
 
 1. Main comparison now uses online streaming baselines: Kitsune/KitNET, HS-Trees, LODA, xStream, RRCF, and streaming Isolation Forest.
 2. LOF, ECOD, and COPOD are kept only as batch-reference rows.
@@ -18,11 +33,11 @@ GitHub-ready package for the revised paper:
 10. The contribution is reframed as SLO-aware IDS thresholding and burn-rate alerting.
 
 
-## Audit fixes
+### Earlier audit changes
 
-This package addresses the blocking issues identified across the audit reports:
+The earlier package included the following implementation changes.
 
-- fixed the BOCPD scoring function and added synthetic sanity tests;
+- updated the BOCPD scoring function and added synthetic sanity tests;
 - added concrete wrappers for all six streaming baselines;
 - rewrote the experiment runner so it actually iterates over datasets, seeds, streaming baselines, and batch references;
 - fixed the River/SciPy and PySAD/PyOD dependency conflicts;
@@ -37,9 +52,9 @@ python -m pytest -q
 bash scripts/run_smoke_test.sh
 ```
 
-Final publication numbers must still be generated from the real datasets, not from the synthetic smoke test.
+Synthetic smoke tests check execution only.
 
-## One-command reproduction
+### Running the earlier pipeline
 
 After downloading datasets into `data/raw`, run:
 
@@ -47,7 +62,7 @@ After downloading datasets into `data/raw`, run:
 bash scripts/reproduce_all.sh
 ```
 
-## Dataset folders
+### Dataset folders
 
 ```text
 data/raw/unsw_nb15/
@@ -55,14 +70,9 @@ data/raw/cicids2017_engelen/
 data/raw/litnet2020/
 ```
 
-Do not commit raw datasets. Use DVC for checksums and Zenodo for final archived artifacts.
+Keep raw datasets out of version control.
 
-## Zenodo release
-
-After final results are produced, create a GitHub release and archive it on Zenodo. Replace `10.5281/zenodo.XXXXXXX` in `CITATION.cff`, the paper, and README with the issued DOI.
-
-
-## Publication baseline safety
+### Historical baseline configuration
 
 `configs/experiment_full.yaml` sets `allow_fallback_baselines: false`. This is intentional: full paper experiments must fail if HS-Trees, KitNET, LODA, xStream, RRCF, or iForestASD cannot run natively. Smoke tests may use fallbacks, but reviewer-facing tables must not.
 
